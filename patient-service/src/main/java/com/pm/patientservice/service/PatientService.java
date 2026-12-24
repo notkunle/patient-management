@@ -20,8 +20,7 @@ public class PatientService {
     public List<PatientResponseDTO> getPatients() {
         List<Patient> patients = patientRepository.findAll();
 
-        List<PatientResponseDTO> patientResponseDTOS = patients.stream().map(patient -> PatientMapper.toDto(patient)).toList();
-        return patientResponseDTOS;
+        return patients.stream().map(patient -> PatientMapper.toDto(patient)).toList();
     }
 
     public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO) {
